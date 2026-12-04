@@ -774,6 +774,7 @@ for i, paso in enumerate(PASOS):
 # 6. Layout
 # =============================================================================
 app = Dash(__name__, title="LeadSales | Adopción y riesgo de churn")
+server = app.server
 
 barra_lateral = html.Div([
     html.Div("leadsales", style={"fontSize": "24px", "fontWeight": "700", "color": MARCA}),
