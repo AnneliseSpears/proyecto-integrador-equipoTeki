@@ -1,0 +1,57 @@
+{
+  "modelo_score": "Extra Trees calibrado (sigmoid)",
+  "archivo_score": "models/modelo_riesgo.joblib",
+  "unidad": "Una cuenta (workspace) al cierre de un mes",
+  "horizonte": "Cancelación en los 60 días siguientes al cierre del mes",
+  "entrenamiento": "Corte 31-may-2026 (60 % entrenamiento, 20 % validación, 20 % calibración)",
+  "prueba": "Corte 31-ago-2026 (2,079 cuentas, 229 bajas)",
+  "fecha_entrenamiento": "2026-12-05",
+  "sklearn": "1.9.1",
+  "variables": [
+    "plan",
+    "antiguedad_dias",
+    "chats_ultimo_mes",
+    "mensajes_ultimo_mes",
+    "prop_dias_activos",
+    "media_chats_3m",
+    "tendencia_chats_3m",
+    "volatilidad_chats_3m",
+    "cambio_relativo_chats",
+    "caida_chats_50pct",
+    "uso_bajo_2m"
+  ],
+  "umbral_f2": 0.095,
+  "ap_prueba": 0.199,
+  "ap_ic95": [
+    0.165,
+    0.244
+  ],
+  "roc_auc_prueba": 0.676,
+  "roc_auc_ic95": [
+    0.641,
+    0.719
+  ],
+  "recall_prueba": 0.559,
+  "precision_prueba": 0.193,
+  "brier_prueba": 0.0942,
+  "prevalencia_prueba": 0.11,
+  "modelo_perfiles": "K-Means, K = 3",
+  "archivo_perfiles": "models/modelo_perfiles.joblib",
+  "variables_perfiles": [
+    "log_chats_promedio_3m",
+    "prop_dias_activos_3m",
+    "cambio_log_chats_3m",
+    "variabilidad_log_chats_3m"
+  ],
+  "silueta_perfiles": 0.731,
+  "churn_perfiles_agosto": {
+    "Uso estable": 8.7,
+    "Uso muy bajo o nulo": 19.5,
+    "Descenso de actividad": 37.7
+  },
+  "cuentas_perfiles_agosto": {
+    "Uso estable": 1809,
+    "Uso muy bajo o nulo": 164,
+    "Descenso de actividad": 106
+  }
+}
