@@ -1,0 +1,12 @@
+variable,nombre,caida_AP,desviacion
+caida_chats_50pct,Caída ≥50 % de chats,0.0791,0.0236
+prop_dias_activos,Días activos del mes,0.0749,0.0272
+plan,Plan,0.057,0.0236
+uso_bajo_2m,Menos de 10 chats 2 meses,0.0354,0.0102
+cambio_relativo_chats,Cambio de chats vs mes previo,0.0318,0.0097
+antiguedad_dias,Antigüedad,0.029,0.0111
+tendencia_chats_3m,Tendencia de chats 3 meses,0.0106,0.0105
+volatilidad_chats_3m,Volatilidad de chats,0.0059,0.0069
+mensajes_ultimo_mes,Mensajes del mes,0.0046,0.016
+media_chats_3m,Chats promedio 3 meses,0.0039,0.0101
+chats_ultimo_mes,Chats del mes,-0.001,0.0097

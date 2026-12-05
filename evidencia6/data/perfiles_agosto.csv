@@ -1,0 +1,4 @@
+perfil,cuentas,chats_mediana,dias_activos_mediana,pct_con_caida50,antiguedad_mediana,bajas,churn_60d_pct,IC95_inf_pct,IC95_sup_pct
+Uso estable,1809,711.67,1.0,0.07,496.0,157.0,8.68,7.47,10.07
+Uso muy bajo o nulo,164,0.0,0.0,0.39,678.0,32.0,19.51,14.17,26.25
+Descenso de actividad,106,144.0,0.49,0.97,584.5,40.0,37.74,29.09,47.24
