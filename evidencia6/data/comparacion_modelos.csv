@@ -1,0 +1,9 @@
+algoritmo,bloque,n_variables,AP_entrenamiento,AP_validacion,ROC_AUC_validacion,brecha,AP_prueba,ROC_AUC_prueba,recall_prueba
+Regresión logística,UMCS,20,0.2191,0.2785,0.6795,-0.0593,0.2122,0.6586,0.5371
+Extra Trees,U,11,0.3014,0.2784,0.6598,0.023,0.1986,0.6764,0.559
+SVM (RBF),U,11,0.2953,0.2568,0.6798,0.0385,,,
+KNN,UMCS,20,1.0,0.2446,0.6815,0.7554,,,
+Random Forest,UMCS,20,0.5511,0.2381,0.6777,0.3129,,,
+Bagging,UMCS,20,0.4801,0.2335,0.6989,0.2466,,,
+HistGradientBoosting,UMCS,20,0.5524,0.2213,0.6924,0.331,,,
+Árbol de decisión,UMC,18,0.2852,0.1815,0.6776,0.1037,,,

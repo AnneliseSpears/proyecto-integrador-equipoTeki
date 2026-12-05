@@ -4,11 +4,21 @@ Nombre del proyecto: LeadSales · Monitor de adopción y riesgo de churn
 
 > **Pregunta directiva:** ¿Cómo identificar si la baja adopción de funcionalidades y canales anticipa la cancelación?
 
+## Evidencia 6 (entrega final)
+
+La entrega final está en la carpeta [`evidencia6/`](evidencia6/README.md): aplicación en Dash, modelos serializados, datos procesados y cuadernos del proceso completo. Para correrla:
+
+```
+pip install -r evidencia6/requirements.txt
+python evidencia6/app/app.py
+```
+
 ## Estructura
 - docs/ux: entregables de UX
 - docs/ui: entregables de UI
 - app: tablero en Streamlit (`streamlit run app/app.py`)
-- dash: el mismo tablero en Dash (`python dash/app.py`)
+- dash: tablero final en Dash (`python dash/app.py`): narrativa en 4 actos, índice de adopción, lista de prioridad con ficha por cuenta y centro de adopción
+- modelos: modelos entrenados y serializados con joblib (`modelo_riesgo.joblib`, `modelo_perfiles.joblib`) y su ficha técnica (`metadata.json`)
 - datos: archivos que usa el tablero
 - evidencia5: notebook de la Evidencia 5 (`Evidencia5_Teky_Dashboard.ipynb`), con el código de todas las visualizaciones del prototipo de Figma
 - .streamlit/config.toml: tema de Streamlit con la paleta del prototipo
@@ -32,7 +42,26 @@ Este enfoque es también más fiel al wireframe del Dashboard principal en Figma
 | `datos/perfil_cuentas.csv` | Una fila por cuenta: fecha de alta y de baja (el desenlace) |
 | `datos/cancelaciones.csv` | Motivo que dio cada cuenta al cancelar |
 | `datos/historial_canales_eventos.csv` | Conexiones y desconexiones de canales (se usa WhatsApp Web) |
-| `datos/scores_modelo_hoy.csv` | Score de riesgo (Extra Trees) y perfil de adopción (K-Means) de cada cuenta al 31-oct-2026. Lo genera el notebook de la Evidencia 5 |
+| `datos/scores_modelo_hoy.csv` | Score de riesgo (Extra Trees) y perfil de adopción (K-Means) de cada cuenta al 31-oct-2026. Lo genera el notebook de la Evidencia 5 con los modelos guardados en `modelos/` |
+
+## Tablero final en Dash (versión con retroalimentación)
+
+La historia se lee en 4 actos, cada gráfica tiene un título que enuncia la conclusión, subtítulo, fuente y etiquetas directas (sin leyendas):
+
+| Acto | Pregunta de Customer Success | Qué se ve |
+|---|---|---|
+| 1 | ¿Hay un problema? | Churn a 60 días y riesgo con caída de chats, mes por mes |
+| 2 | ¿Qué lo anticipa? | Señales de uso, canal y contexto; **índice de adopción** (0 a 5 componentes); canal × uso; uso antes de la baja |
+| 3 | ¿Quién está en riesgo hoy? | Lista de prioridad sin empates arbitrarios (score → componentes faltantes → MRR) y **ficha de cada cuenta** al hacer clic |
+| 4 | ¿Qué hacemos? | **Centro de adopción**: eliges un componente y obtienes evidencia, jugada sugerida, dónde falta más y la lista exportable |
+
+**Índice de adopción.** Cinco componentes medidos al cierre de cada mes: uso frecuente (≥ 75 % de los días), volumen (≥ 100 chats), uso estable (sin caída ≥ 50 %), conversaciones completas (≥ 7 mensajes por chat) y canal conectado (WhatsApp Web no desconectado). Con los 5 componentes el churn a 60 días es 5.7 %; con 2 o menos, 26.9 %.
+
+**Filtros:** periodo, plan, segmento, industria, estado de WhatsApp Web y perfil de adopción (K-Means).
+
+**Modelos serializados.** El notebook de la Evidencia 5 entrena el Extra Trees y el K-Means una sola vez y los guarda en `modelos/` con joblib; en las siguientes ejecuciones los carga sin reentrenar. El tablero no entrena nada: lee `datos/scores_modelo_hoy.csv` y `modelos/metadata.json`.
+
+**Por qué Plotly + Dash.** El tablero es para explorar la cartera: detalle al pasar el mouse, zoom, filtros que mueven todo, tablas que se ordenan y exportan, y clic en una cuenta para abrir su ficha. Matplotlib solo produce imágenes fijas; se usa únicamente en el notebook como anexo estático.
 
 ## Qué responde el tablero
 
